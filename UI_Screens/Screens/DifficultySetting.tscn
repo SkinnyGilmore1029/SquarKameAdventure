@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://r02lwc06eyhb" path="res://UI_Screens/ScreenScripts/difficulty_setting.gd" id="1_0qrky"]
 [ext_resource type="Theme" uid="uid://c70xm5e8m327i" path="res://Resources/ThemeStyles/TitleButtons.tres" id="2_6j1g0"]
+[ext_resource type="Theme" uid="uid://bes7cg31a7qkm" path="res://Resources/ThemeStyles/Title_panel.tres" id="2_8kmp2"]
+[ext_resource type="Theme" uid="uid://cs17au4osel30" path="res://Resources/ThemeStyles/Title_labels.tres" id="3_8kmp2"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xgajt"]
-bg_color = Color(0.8901961, 0.09019608, 0.03137255, 1)
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_p4fqx"]
+color = Color(0.25882354, 0.1764706, 0.1254902, 1)
+thickness = 8
 
 [node name="DifficultySetting" type="Control" unique_id=718369290]
 layout_mode = 3
@@ -20,71 +23,95 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 0.994
-offset_right = 1.0
+offset_left = 10.0
+offset_right = -11.0
 offset_bottom = 0.16000366
-theme_override_styles/panel = SubResource("StyleBoxFlat_xgajt")
+theme = ExtResource("2_8kmp2")
 
-[node name="DifficultyVbox" type="VBoxContainer" parent="ScreenContainer" unique_id=1716453618]
-layout_mode = 2
-
-[node name="ScreenSpacing" type="MarginContainer" parent="ScreenContainer/DifficultyVbox" unique_id=2098939746]
-layout_mode = 2
-theme_override_constants/margin_bottom = 15
-
-[node name="ScreenTitle" type="Label" parent="ScreenContainer/DifficultyVbox/ScreenSpacing" unique_id=1458181427]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.35686275, 0.16470589, 0.5254902, 1)
+[node name="ScreenTitle" type="Label" parent="." unique_id=1458181427]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 20.0
+offset_right = 613.0
+offset_bottom = 58.0
+theme = ExtResource("3_8kmp2")
 theme_override_font_sizes/font_size = 44
 text = "Choose Your Fate!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TheButtons" type="VBoxContainer" parent="ScreenContainer/DifficultyVbox" unique_id=796515511]
-layout_mode = 2
-theme = ExtResource("2_6j1g0")
+[node name="HSeparator" type="HSeparator" parent="." unique_id=726479865]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.158
+anchor_top = 0.186
+anchor_right = 0.83000004
+anchor_bottom = 0.194
+offset_left = -0.12000275
+offset_top = -2.959999
+offset_right = -0.2000122
+offset_bottom = 0.15999603
+theme_override_styles/separator = SubResource("StyleBoxLine_p4fqx")
 
-[node name="EasyButton" type="Button" parent="ScreenContainer/DifficultyVbox/TheButtons" unique_id=947023974]
+[node name="TheButtons" type="VBoxContainer" parent="." unique_id=796515511]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.164
+anchor_top = 0.29700002
+anchor_right = 0.808
+anchor_bottom = 0.689
+offset_left = 0.039993286
+offset_top = 0.0799942
+offset_right = -0.11999512
+offset_bottom = -0.040008545
+theme = ExtResource("2_6j1g0")
+theme_override_constants/separation = 8
+
+[node name="EasyButton" type="Button" parent="TheButtons" unique_id=947023974]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Easy"
 
-[node name="NormalButton" type="Button" parent="ScreenContainer/DifficultyVbox/TheButtons" unique_id=1539428050]
+[node name="NormalButton" type="Button" parent="TheButtons" unique_id=1539428050]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Normal"
 
-[node name="HardButton" type="Button" parent="ScreenContainer/DifficultyVbox/TheButtons" unique_id=1223025240]
+[node name="HardButton" type="Button" parent="TheButtons" unique_id=1223025240]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Hard"
 
-[node name="InsaneButton" type="Button" parent="ScreenContainer/DifficultyVbox/TheButtons" unique_id=931977524]
+[node name="InsaneButton" type="Button" parent="TheButtons" unique_id=931977524]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Insane"
 
-[node name="InsaneWarning" type="PanelContainer" parent="ScreenContainer/DifficultyVbox/TheButtons/InsaneButton" unique_id=1691128572]
-unique_name_in_owner = true
-visible = false
-layout_mode = 0
-offset_left = 127.0
-offset_top = 91.0
-offset_right = 557.0
-offset_bottom = 140.0
-
-[node name="InsaneWarningLabel" type="Label" parent="ScreenContainer/DifficultyVbox/TheButtons/InsaneButton/InsaneWarning" unique_id=1816233539]
-layout_mode = 2
-text = "This mode makes you start with one life,
-and makes your  player slower. You Have Been Warned!"
-
-[node name="Button" type="Button" parent="ScreenContainer/DifficultyVbox/TheButtons" unique_id=2058088029]
+[node name="BacktoTitle" type="Button" parent="TheButtons" unique_id=2058088029]
 layout_mode = 2
 text = "Back to Title"
 
-[connection signal="pressed" from="ScreenContainer/DifficultyVbox/TheButtons/EasyButton" to="." method="_on_easy_button_pressed"]
-[connection signal="pressed" from="ScreenContainer/DifficultyVbox/TheButtons/NormalButton" to="." method="_on_normal_button_pressed"]
-[connection signal="pressed" from="ScreenContainer/DifficultyVbox/TheButtons/HardButton" to="." method="_on_hard_button_pressed"]
-[connection signal="focus_entered" from="ScreenContainer/DifficultyVbox/TheButtons/InsaneButton" to="." method="_on_insane_button_focus_entered"]
-[connection signal="focus_exited" from="ScreenContainer/DifficultyVbox/TheButtons/InsaneButton" to="." method="_on_insane_button_focus_exited"]
-[connection signal="pressed" from="ScreenContainer/DifficultyVbox/TheButtons/InsaneButton" to="." method="_on_insane_button_pressed"]
-[connection signal="pressed" from="ScreenContainer/DifficultyVbox/TheButtons/Button" to="." method="_on_button_pressed"]
+[node name="InsaneWarning" type="PanelContainer" parent="." unique_id=1691128572]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 99.0
+offset_top = 276.0
+offset_right = 536.0
+offset_bottom = 339.0
+theme = ExtResource("2_8kmp2")
+
+[node name="InsaneWarningLabel" type="Label" parent="InsaneWarning" unique_id=1816233539]
+layout_mode = 2
+theme = ExtResource("3_8kmp2")
+theme_override_font_sizes/font_size = 16
+text = "This mode makes you start with one life,
+and makes your  player slower. You Have Been Warned!"
+
+[connection signal="pressed" from="TheButtons/EasyButton" to="." method="_on_easy_button_pressed"]
+[connection signal="pressed" from="TheButtons/NormalButton" to="." method="_on_normal_button_pressed"]
+[connection signal="pressed" from="TheButtons/HardButton" to="." method="_on_hard_button_pressed"]
+[connection signal="focus_entered" from="TheButtons/InsaneButton" to="." method="_on_insane_button_focus_entered"]
+[connection signal="focus_exited" from="TheButtons/InsaneButton" to="." method="_on_insane_button_focus_exited"]
+[connection signal="pressed" from="TheButtons/InsaneButton" to="." method="_on_insane_button_pressed"]
+[connection signal="pressed" from="TheButtons/BacktoTitle" to="." method="_on_button_pressed"]

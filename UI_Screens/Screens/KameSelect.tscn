@@ -2,17 +2,14 @@
 
 [ext_resource type="Script" uid="uid://ba8u50lqfjlrr" path="res://UI_Screens/ScreenScripts/kame_select_container.gd" id="1_5owhb"]
 [ext_resource type="Theme" uid="uid://c70xm5e8m327i" path="res://Resources/ThemeStyles/TitleButtons.tres" id="1_6l24j"]
+[ext_resource type="Theme" uid="uid://bes7cg31a7qkm" path="res://Resources/ThemeStyles/Title_panel.tres" id="1_ss25p"]
 [ext_resource type="Texture2D" uid="uid://bi7c72p6xnfkc" path="res://Assets/Pictures/Player/new_purlpe.png" id="3_5owhb"]
+[ext_resource type="Theme" uid="uid://cs17au4osel30" path="res://Resources/ThemeStyles/Title_labels.tres" id="3_lhkey"]
 [ext_resource type="Texture2D" uid="uid://b2l6gi627n375" path="res://Assets/Pictures/Player/new_green_kame.png" id="4_fmdjw"]
 [ext_resource type="Texture2D" uid="uid://cn80naksmvev3" path="res://Assets/Pictures/Player/new_orange.png" id="5_ss25p"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bt6t"]
-bg_color = Color(0.11695405, 0.66239965, 0.811724, 1)
-
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_1bt6t"]
-color = Color(1, 1, 1, 1)
-grow_begin = -138.0
-grow_end = -138.0
+color = Color(0.25882354, 0.1764706, 0.1254902, 1)
 thickness = 9
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s4ky7"]
@@ -36,112 +33,106 @@ layout_mode = 1
 anchors_preset = -1
 offset_right = 641.0
 offset_bottom = 360.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_1bt6t")
+theme = ExtResource("1_ss25p")
 script = ExtResource("1_5owhb")
 metadata/_edit_use_anchors_ = true
 
-[node name="TitleContainer" type="PanelContainer" parent="KameSelectContainer" unique_id=1092132221]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="KameSelectContainer/TitleContainer" unique_id=2000084302]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="Label" type="Label" parent="KameSelectContainer/TitleContainer/VBoxContainer" unique_id=1563787839]
-layout_mode = 2
+[node name="Label" type="Label" parent="." unique_id=1563787839]
+layout_mode = 0
+offset_left = 157.0
+offset_top = 23.0
+offset_right = 478.0
+offset_bottom = 74.0
 size_flags_vertical = 0
+theme = ExtResource("3_lhkey")
 theme_override_font_sizes/font_size = 37
 text = "Select Your Kame!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="KameSelectContainer/TitleContainer/VBoxContainer" unique_id=107458219]
-layout_mode = 2
+[node name="HSeparator" type="HSeparator" parent="." unique_id=107458219]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 74.0
+offset_right = 518.0
+offset_bottom = 78.0
 theme_override_styles/separator = SubResource("StyleBoxLine_1bt6t")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="KameSelectContainer" unique_id=1387352784]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_constants/separation = 10
-
-[node name="HBoxContainer" type="HBoxContainer" parent="KameSelectContainer/VBoxContainer" unique_id=1248749095]
-layout_mode = 2
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1248749095]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 89.0
+offset_right = 563.0
+offset_bottom = 256.0
 size_flags_horizontal = 4
 size_flags_vertical = 8
 theme = ExtResource("1_6l24j")
 theme_override_constants/separation = 36
 
-[node name="PurpleKameContainer" type="VBoxContainer" parent="KameSelectContainer/VBoxContainer/HBoxContainer" unique_id=603245349]
+[node name="PurpleKameContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=603245349]
 layout_mode = 2
-size_flags_vertical = 4
 offset_transform_position = Vector2(0, 58)
+alignment = 1
 
-[node name="PurpleKameTexture" type="TextureRect" parent="KameSelectContainer/VBoxContainer/HBoxContainer/PurpleKameContainer" unique_id=902053223]
+[node name="PurpleKameTexture" type="TextureRect" parent="HBoxContainer/PurpleKameContainer" unique_id=902053223]
 custom_maximum_size = Vector2(181, 181)
 layout_mode = 2
 texture = SubResource("AtlasTexture_s4ky7")
 expand_mode = 4
 
-[node name="PurpleKameButton" type="Button" parent="KameSelectContainer/VBoxContainer/HBoxContainer/PurpleKameContainer" unique_id=838003347]
+[node name="PurpleKameButton" type="Button" parent="HBoxContainer/PurpleKameContainer" unique_id=838003347]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "PurpleKame"
 
-[node name="GreenKameContainer" type="VBoxContainer" parent="KameSelectContainer/VBoxContainer/HBoxContainer" unique_id=784260997]
+[node name="GreenKameContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=784260997]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
+theme_override_constants/separation = 16
+alignment = 1
 
-[node name="GreenKameTexture" type="TextureRect" parent="KameSelectContainer/VBoxContainer/HBoxContainer/GreenKameContainer" unique_id=731005375]
+[node name="GreenKameTexture" type="TextureRect" parent="HBoxContainer/GreenKameContainer" unique_id=731005375]
 layout_mode = 2
 texture = SubResource("AtlasTexture_1bt6t")
 expand_mode = 4
 
-[node name="GreenKameButton" type="Button" parent="KameSelectContainer/VBoxContainer/HBoxContainer/GreenKameContainer" unique_id=1952855811]
+[node name="GreenKameButton" type="Button" parent="HBoxContainer/GreenKameContainer" unique_id=1952855811]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "GreenKame"
 
-[node name="OrangeKameContainer" type="VBoxContainer" parent="KameSelectContainer/VBoxContainer/HBoxContainer" unique_id=1839378544]
+[node name="OrangeKameContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1839378544]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
+alignment = 1
 
-[node name="OrangeKameTexture" type="TextureRect" parent="KameSelectContainer/VBoxContainer/HBoxContainer/OrangeKameContainer" unique_id=404817614]
+[node name="OrangeKameTexture" type="TextureRect" parent="HBoxContainer/OrangeKameContainer" unique_id=404817614]
 custom_maximum_size = Vector2(181, 181)
 layout_mode = 2
 texture = SubResource("AtlasTexture_6l24j")
 expand_mode = 4
 
-[node name="OrangeKameButton" type="Button" parent="KameSelectContainer/VBoxContainer/HBoxContainer/OrangeKameContainer" unique_id=2052199453]
+[node name="OrangeKameButton" type="Button" parent="HBoxContainer/OrangeKameContainer" unique_id=2052199453]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "OrangeKame"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=1415461100]
+[node name="BackButton" type="Button" parent="." unique_id=607600175]
 layout_mode = 0
-offset_left = 278.0
-offset_top = 317.0
-offset_right = 357.0
-offset_bottom = 359.0
-size_flags_horizontal = 4
-size_flags_vertical = 8
-theme = ExtResource("1_6l24j")
-
-[node name="BackButton" type="Button" parent="HBoxContainer2" unique_id=607600175]
-layout_mode = 2
+offset_left = 201.0
+offset_top = 307.0
+offset_right = 438.0
+offset_bottom = 338.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme = ExtResource("1_6l24j")
 text = "Back"
 
-[connection signal="pressed" from="KameSelectContainer/VBoxContainer/HBoxContainer/PurpleKameContainer/PurpleKameButton" to="KameSelectContainer" method="Purple_button_pressed"]
-[connection signal="pressed" from="KameSelectContainer/VBoxContainer/HBoxContainer/GreenKameContainer/GreenKameButton" to="KameSelectContainer" method="Green_button_pressed"]
-[connection signal="pressed" from="KameSelectContainer/VBoxContainer/HBoxContainer/OrangeKameContainer/OrangeKameButton" to="KameSelectContainer" method="Orange_button_pressed"]
-[connection signal="pressed" from="HBoxContainer2/BackButton" to="KameSelectContainer" method="_on_back_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/PurpleKameContainer/PurpleKameButton" to="KameSelectContainer" method="Purple_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/GreenKameContainer/GreenKameButton" to="KameSelectContainer" method="Green_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/OrangeKameContainer/OrangeKameButton" to="KameSelectContainer" method="Orange_button_pressed"]
+[connection signal="pressed" from="BackButton" to="KameSelectContainer" method="_on_back_button_pressed"]

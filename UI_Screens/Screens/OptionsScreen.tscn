@@ -2,14 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dolf7u24wuvsf" path="res://UI_Screens/ScreenScripts/options_screen.gd" id="1_inw7r"]
 [ext_resource type="Theme" uid="uid://cs17au4osel30" path="res://Resources/ThemeStyles/Title_labels.tres" id="2_mub2d"]
+[ext_resource type="Theme" uid="uid://bes7cg31a7qkm" path="res://Resources/ThemeStyles/Title_panel.tres" id="2_qm1r4"]
 [ext_resource type="Theme" uid="uid://d3mymy7lsjr54" path="res://Resources/ThemeStyles/Sliders.tres" id="3_ya5wh"]
 [ext_resource type="Theme" uid="uid://c70xm5e8m327i" path="res://Resources/ThemeStyles/TitleButtons.tres" id="4_ya5wh"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xgajt"]
-bg_color = Color(0.20784314, 0.72156864, 0.64705884, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gjjjm"]
-bg_color = Color(0.48235294, 0.56078434, 0.6392157, 1)
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_0fmbv"]
+color = Color(0.25882354, 0.1764706, 0.1254902, 1)
+thickness = 8
 
 [node name="OptionsScreen" type="Control" unique_id=201731674]
 layout_mode = 3
@@ -21,23 +20,40 @@ grow_vertical = 2
 script = ExtResource("1_inw7r")
 
 [node name="Background" type="PanelContainer" parent="." unique_id=1385664703]
-layout_mode = 0
-offset_right = 640.0
-offset_bottom = 360.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_xgajt")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_right = -11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_qm1r4")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1070870917]
+[node name="HSeparator" type="HSeparator" parent="." unique_id=1352187057]
 layout_mode = 1
 anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 0.15300001
-offset_right = -1.0
-offset_bottom = -70.16001
-theme = ExtResource("2_mub2d")
-theme_override_styles/panel = SubResource("StyleBoxFlat_gjjjm")
+anchor_left = 0.26700002
+anchor_top = 0.18300001
+anchor_right = 0.70100003
+anchor_bottom = 0.2
+offset_left = 5.119995
+offset_top = 0.11999512
+offset_right = 2.3599854
+theme_override_styles/separator = SubResource("StyleBoxLine_0fmbv")
 
-[node name="TitleLabel" type="Label" parent="PanelContainer" unique_id=929491811]
-layout_mode = 2
+[node name="TitleLabel" type="Label" parent="." unique_id=929491811]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.289
+anchor_top = 0.086
+anchor_right = 0.67800003
+anchor_bottom = 0.21400002
+offset_left = 7.0399933
+offset_top = -15.960001
+offset_right = 7.0799866
+offset_bottom = -7.0400085
+theme = ExtResource("2_mub2d")
 theme_override_font_sizes/font_size = 40
 text = "Options"
 horizontal_alignment = 1
@@ -46,15 +62,16 @@ vertical_alignment = 1
 [node name="Sliders" type="VBoxContainer" parent="." unique_id=1620149632]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.328125
-anchor_top = 0.16111112
-anchor_right = 0.6609375
-anchor_bottom = 0.6055556
+anchor_left = 0.3265625
+anchor_top = 0.2777778
+anchor_right = 0.659375
+anchor_bottom = 0.7222222
 offset_bottom = -1.5258789e-05
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("3_ya5wh")
 theme_override_constants/separation = 2
+alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="MainVolumelabel" type="Label" parent="Sliders" unique_id=74033915]
@@ -102,12 +119,13 @@ max_value = 4.0
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.27800003
-anchor_top = 0.625
-anchor_right = 0.75200003
-anchor_bottom = 0.99700004
-offset_left = 0.07998657
-offset_right = -0.2800293
-offset_bottom = 0.07998657
+anchor_top = 0.731
+anchor_right = 0.748
+anchor_bottom = 0.92800003
+offset_left = -12.920013
+offset_top = 4.8399963
+offset_right = -10.720032
+offset_bottom = 4.919983
 theme = ExtResource("4_ya5wh")
 
 [node name="ResetHighScoreButton" type="Button" parent="TheButtons" unique_id=575910410]

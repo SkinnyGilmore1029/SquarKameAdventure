@@ -1,10 +1,26 @@
 [gd_scene format=3 uid="uid://fmn5jj0te8hq"]
 
-[ext_resource type="Texture2D" uid="uid://dtp7u1amsy7ue" path="res://Assets/Pictures/UI/Title_UI.png" id="1_3w5il"]
+[ext_resource type="Theme" uid="uid://bes7cg31a7qkm" path="res://Resources/ThemeStyles/Title_panel.tres" id="1_oj85f"]
 [ext_resource type="Theme" uid="uid://cs17au4osel30" path="res://Resources/ThemeStyles/Title_labels.tres" id="1_vmts1"]
 [ext_resource type="Theme" uid="uid://c70xm5e8m327i" path="res://Resources/ThemeStyles/TitleButtons.tres" id="1_xlpda"]
+[ext_resource type="Theme" uid="uid://n1yry1fhv2ct" path="res://Resources/ThemeStyles/TitleText.tres" id="2_bu3a0"]
 [ext_resource type="Script" uid="uid://cwwkkjlagsmte" path="res://UI_Screens/ScreenScripts/high_score_container.gd" id="2_gjjjm"]
 [ext_resource type="Script" uid="uid://baaejwjfn4108" path="res://UI_Screens/ScreenScripts/TitleScreenControl.gd" id="2_pcufe"]
+[ext_resource type="Texture2D" uid="uid://b2l6gi627n375" path="res://Assets/Pictures/Player/new_green_kame.png" id="7_oj85f"]
+[ext_resource type="Texture2D" uid="uid://cn80naksmvev3" path="res://Assets/Pictures/Player/new_orange.png" id="8_bu3a0"]
+[ext_resource type="Texture2D" uid="uid://bi7c72p6xnfkc" path="res://Assets/Pictures/Player/new_purlpe.png" id="9_wecfy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0uj6o"]
+atlas = ExtResource("7_oj85f")
+region = Rect2(59, 108, 32, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vml1n"]
+atlas = ExtResource("8_bu3a0")
+region = Rect2(59, 59, 32, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tg0hl"]
+atlas = ExtResource("9_wecfy")
+region = Rect2(59, 159, 33, 32)
 
 [node name="TitleScreen" type="Control" unique_id=929340160]
 layout_mode = 3
@@ -14,27 +30,26 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MenuBackground" type="TextureRect" parent="." unique_id=1660285220]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=3808664]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.994
-offset_bottom = 0.16000366
-grow_horizontal = 2
-texture = ExtResource("1_3w5il")
+anchor_bottom = 1.0
+offset_right = 1.0
+offset_bottom = 1.0
+theme = ExtResource("1_oj85f")
 
 [node name="GameTitleVBox" type="VBoxContainer" parent="." unique_id=2022837477]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.040000003
-anchor_top = 0.057000004
-anchor_right = 0.9620001
-anchor_bottom = 0.13800001
-offset_left = -26.600002
-offset_top = -28.52
-offset_right = 23.319946
-offset_bottom = 16.319996
+anchor_left = 0.015625
+anchor_top = 0.016666666
+anchor_right = 1.015625
+anchor_bottom = 0.22222222
 grow_horizontal = 2
+theme = ExtResource("2_bu3a0")
+alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="GameTitleMargins" type="MarginContainer" parent="GameTitleVBox" unique_id=1468205687]
 layout_mode = 2
@@ -42,12 +57,7 @@ theme_override_constants/margin_bottom = 10
 
 [node name="GameTitle" type="Label" parent="GameTitleVBox/GameTitleMargins" unique_id=1916224179]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.0627451, 0.16470589, 0.2627451, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 3
-theme_override_constants/shadow_offset_y = 4
-theme_override_constants/outline_size = 10
+theme = ExtResource("1_vmts1")
 theme_override_font_sizes/font_size = 46
 text = "SquareKame Adventure"
 horizontal_alignment = 1
@@ -57,14 +67,14 @@ uppercase = true
 [node name="HighScoreContainer" type="HBoxContainer" parent="." unique_id=104364225]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.32000002
-anchor_top = 0.18300001
+anchor_left = 0.264
+anchor_top = 0.11400001
 anchor_right = 0.74700004
-anchor_bottom = 0.3
-offset_left = -35.80002
-offset_top = -24.880005
-offset_right = -36.080017
-offset_bottom = -25.0
+anchor_bottom = 0.231
+offset_left = 23.040009
+offset_top = 10.959999
+offset_right = -13.080017
+offset_bottom = 10.840004
 grow_horizontal = 2
 theme = ExtResource("1_vmts1")
 theme_override_constants/separation = 50
@@ -73,7 +83,6 @@ script = ExtResource("2_gjjjm")
 
 [node name="CurrentHighScoreLabel" type="Label" parent="HighScoreContainer" unique_id=546832352]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95686275, 0.7254902, 0.25882354, 1)
 text = "High Score:"
 
 [node name="HighScorePointsLabel" type="Label" parent="HighScoreContainer" unique_id=1421061282]
@@ -82,15 +91,13 @@ layout_mode = 2
 
 [node name="TheButtons" type="Control" parent="." unique_id=1071197118]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -320.0
-offset_top = -32.0
-offset_right = 320.0
-offset_bottom = 32.0
+anchor_left = 0.002
+anchor_top = 0.147
+anchor_right = 1.0
+anchor_bottom = 0.883
+offset_left = -0.2800001
+offset_top = 0.08000183
+offset_bottom = 0.11999512
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_xlpda")
@@ -100,15 +107,16 @@ script = ExtResource("2_pcufe")
 [node name="ButtonsVbox" type="VBoxContainer" parent="TheButtons" unique_id=317295453]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.36100003
-anchor_top = -0.48400003
-anchor_right = 0.64100003
-anchor_bottom = 3.2970002
-offset_left = -12.040024
-offset_top = -36.024
-offset_right = -12.240021
-offset_bottom = -36.00801
-theme_override_constants/separation = 6
+anchor_left = 0.347
+anchor_top = 0.423
+anchor_right = 0.62200004
+anchor_bottom = 0.90900004
+offset_left = 5.2669983
+offset_top = 14.904999
+offset_right = 5.2669983
+offset_bottom = 39.11499
+theme_override_constants/separation = 12
+alignment = 1
 
 [node name="NewGameButton" type="Button" parent="TheButtons/ButtonsVbox" unique_id=9691766]
 unique_name_in_owner = true
@@ -139,6 +147,55 @@ layout_mode = 2
 text = "Exit Game
 
 "
+
+[node name="Pictures" type="Control" parent="." unique_id=584432913]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GreenKame" type="TextureRect" parent="Pictures" unique_id=1757472221]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.136
+anchor_top = 0.67200005
+anchor_right = 0.202
+anchor_bottom = 0.78700006
+offset_left = 75.55999
+offset_top = 228.12
+offset_right = 104.91999
+offset_bottom = 256.52
+rotation = -0.5235988
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_0uj6o")
+
+[node name="OrangeKame" type="TextureRect" parent="Pictures" unique_id=228418373]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.78700006
+anchor_top = 0.66700006
+anchor_right = 0.85
+anchor_bottom = 0.77800006
+offset_left = 483.52
+offset_top = 205.31996
+offset_right = 513.0
+offset_bottom = 233.87997
+rotation = 0.5235988
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_vml1n")
+
+[node name="PurpleKame" type="TextureRect" parent="Pictures" unique_id=904320643]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 7.1000004
+anchor_top = 2.2
+anchor_right = 8.6
+anchor_bottom = 3.7000003
+offset_left = -3.0
+offset_top = 17.0
+offset_right = -23.0
+offset_bottom = -3.0000153
+scale = Vector2(1.5, 1.5)
+texture = SubResource("AtlasTexture_tg0hl")
 
 [connection signal="pressed" from="TheButtons/ButtonsVbox/NewGameButton" to="TheButtons" method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="TheButtons/ButtonsVbox/LevelSelectButton" to="TheButtons" method="_on_level_select_button_pressed"]

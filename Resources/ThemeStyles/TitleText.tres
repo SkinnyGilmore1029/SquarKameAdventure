@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://n1yry1fhv2ct"]
+
+[ext_resource type="FontFile" uid="uid://60ixsc1yxbmk" path="res://Assets/Fonts/pixelFont-7-8x14-sproutLands.ttf" id="1_8x473"]
+
+[resource]
+TitleText/base_type = &"Label"
+TitleText/colors/font_color = Color(0, 0, 0, 1)
+TitleText/fonts/font = ExtResource("1_8x473")

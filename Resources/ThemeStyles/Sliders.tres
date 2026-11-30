@@ -1,11 +1,11 @@
 [gd_resource type="Theme" format=3 uid="uid://d3mymy7lsjr54"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_0fmbv"]
-color = Color(0.4272126, 0.49186826, 0.93627775, 1)
+color = Color(0.2901961, 0.21960784, 0.16862746, 1)
 thickness = 8
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_3x6gw"]
-color = Color(0.587002, 0.17218927, 0.81659174, 1)
+color = Color(0.7882353, 0.64705884, 0.5411765, 1)
 thickness = 8
 
 [resource]

@@ -1,5 +1,8 @@
 [gd_resource type="Theme" format=3 uid="uid://cs17au4osel30"]
 
+[ext_resource type="FontFile" uid="uid://60ixsc1yxbmk" path="res://Assets/Fonts/pixelFont-7-8x14-sproutLands.ttf" id="1_odn5n"]
+
 [resource]
-Label/colors/font_color = Color(0.9411765, 0.77254903, 0.20392157, 1)
+Label/colors/font_color = Color(0.2901961, 0.16862746, 0.101960786, 1)
 Label/font_sizes/font_size = 30
+Label/fonts/font = ExtResource("1_odn5n")

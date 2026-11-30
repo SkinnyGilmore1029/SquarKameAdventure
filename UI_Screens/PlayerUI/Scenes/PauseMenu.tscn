@@ -11,15 +11,11 @@ script = ExtResource("1_tkpth")
 
 [node name="PauseControl" type="Control" parent="." unique_id=1584886503]
 layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -18.0
-offset_top = -55.0
-offset_right = 22.0
-offset_bottom = 9.0
+anchor_left = 0.0050000004
+anchor_right = 1.0
+anchor_bottom = 1.008
+offset_left = -0.20000029
+offset_bottom = 0.11999512
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_72jkd")
@@ -28,14 +24,14 @@ script = ExtResource("2_ugn27")
 [node name="TitleContainer" type="PanelContainer" parent="PauseControl" unique_id=1210694330]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.5
+anchor_left = 0.32700002
 anchor_top = -1.937
-anchor_right = 0.5
-anchor_bottom = -1.937
-offset_left = -110.0
-offset_top = -0.03199768
-offset_right = 110.0
-offset_bottom = 73.968
+anchor_right = 0.67300004
+anchor_bottom = -1.733
+offset_left = -9.299011
+offset_top = 704.13104
+offset_right = -9.701019
+offset_bottom = 704.07904
 grow_horizontal = 2
 theme = ExtResource("4_s4i0v")
 
@@ -50,18 +46,23 @@ uppercase = true
 [node name="ButtonContainer" type="PanelContainer" parent="PauseControl" unique_id=1002215075]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.5
-anchor_top = -0.79700005
-anchor_right = 0.5
-anchor_bottom = -0.79700005
-offset_top = 51.008003
-offset_bottom = 115.008
+anchor_left = 0.328
+anchor_top = 0.25100002
+anchor_right = 0.64400005
+anchor_bottom = 0.75200003
+offset_left = 0.06399536
+offset_top = -0.11300659
+offset_right = -2.2280273
+offset_bottom = 0.023986816
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("4_s4i0v")
 
 [node name="ButtonVBox" type="VBoxContainer" parent="PauseControl/ButtonContainer" unique_id=1539773406]
 layout_mode = 2
+theme = ExtResource("2_72jkd")
+theme_override_constants/separation = 16
+alignment = 1
 
 [node name="ContinueButton" type="Button" parent="PauseControl/ButtonContainer/ButtonVBox" unique_id=299006324]
 unique_name_in_owner = true
@@ -81,14 +82,14 @@ text = "Back to Title"
 [node name="PanelContainer" type="PanelContainer" parent="PauseControl" unique_id=1321045182]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 1.797
-anchor_right = 0.5
-anchor_bottom = 1.797
-offset_left = -134.0
-offset_top = 43.991997
-offset_right = 134.0
-offset_bottom = 117.992
+anchor_left = 0.287
+anchor_top = 0.72700006
+anchor_right = 0.708
+anchor_bottom = 0.93100005
+offset_left = -0.81900024
+offset_top = 21.098969
+offset_right = -0.9960022
+offset_bottom = 21.046967
 theme = ExtResource("4_s4i0v")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PauseControl/PanelContainer" unique_id=1033108693]
