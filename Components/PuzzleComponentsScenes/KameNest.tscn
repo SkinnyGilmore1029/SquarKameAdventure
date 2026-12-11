@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://d3o744ucfgw1b" path="res://Components/PuzzleComponentsScripts/offering_area.gd" id="1_p3s65"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rcigw"]
-radius = 62.072536
+radius = 45.0
 
 [node name="KameNest" type="Area2D" unique_id=390009644]
 collision_layer = 4
@@ -17,3 +17,5 @@ texture = ExtResource("1_jtirs")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1361200281]
 position = Vector2(-1, 0)
 shape = SubResource("CircleShape2D_rcigw")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

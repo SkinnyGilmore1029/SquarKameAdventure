@@ -1,8 +1,6 @@
 class_name Signals
 extends Node
 
-
-
 #-----------------PlayerSignals-----------------------
 signal one_up_collected(new_count: int)
 signal subtract_one_up(new_count: int)
@@ -38,6 +36,12 @@ signal load_array(to_array: Array[RigidBody2D])
 signal look_array
 signal can_not_move(pinned_body)
 signal drop_pinned_body(body_positions: Dictionary)
+signal put_egg_in_nest(the_egg: RigidBody2D)
+signal give_key_1
+signal give_key_2
+signal remove_win_bush #level 6
+
+
 
 #-----------------MenuSignals-------------------------
 signal changed_levels(new_level: int)

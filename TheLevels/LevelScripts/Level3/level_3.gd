@@ -10,15 +10,13 @@ extends Node2D
 var strawberries_offered: int = 0
 
 func _ready() -> void:
-	set_level_data()
+	_set_level_data()
+	_set_hint_text()
 	SignalHub.giving_offer.connect(take_offering)
 	EnemySpawner.which_enemy_types(level_data.enemy_types)
 	EnemySpawner.spawn_enemy(level_data.spawn_positions, level_data.speed_choices, bad_guys_node)
 
-func set_level_data() -> void:
-	hint_frog_text.text = "The beetles are guarding a key."
-	hint_frog2_text.text = "You have to be brave.\nGo against the traffic.\nThere is a key at the\n end of the road."
-	hint_frog3_text.text = "Try pushing stuff around.\nIt may lead to a key!"
+func _set_level_data() -> void:
 	level_data.enemy_types= ["Car", "Car2", "Truck", "DoubleBus"]
 	level_data.spawn_positions = {
 		"Car" : [Vector2(-135,-275)],
@@ -34,6 +32,12 @@ func set_level_data() -> void:
 	}
 	key_3.visible = false
 	key_3.get_node("Collectable/CollisionShape2D").set_deferred("disabled", true)
+
+func _set_hint_text() -> void:
+	hint_frog_text.text = "The beetles are guarding a key."
+	hint_frog2_text.text = "You have to be brave.\nGo against the traffic.\nThere is a key at the\n end of the road."
+	hint_frog3_text.text = "Try pushing stuff around.\nIt may lead to a key!"
+
 
 func take_offering() -> void:
 	strawberries_offered += 1

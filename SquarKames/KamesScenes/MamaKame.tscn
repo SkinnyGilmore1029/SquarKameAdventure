@@ -52,7 +52,7 @@ theme_type_variation = &"TextBoxLabels"
 text = "help me my egg
 have been blown
 away! Please
-Help Me Find Them"
+help me find them!"
 
 [connection signal="body_entered" from="TextArea" to="." method="open_text_box"]
 [connection signal="body_exited" from="TextArea" to="." method="close_text_box"]

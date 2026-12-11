@@ -42,6 +42,8 @@ func _on_next_transitions() -> void:
 func _on_enter() -> void:
 
 	#To do: find a way not to fire this every time the player dies, check if the player is pinned to something first.?
+	get_tree().paused = true
+
 	if !GameState.attached_pins.is_empty():
 		var pinned_positions: Dictionary = {}
 
@@ -51,16 +53,16 @@ func _on_enter() -> void:
 		SignalHub.unpin_joint.emit()
 		SignalHub.drop_pinned_body.emit(pinned_positions)
 
-	get_tree().paused = true
 
-	AudioBus.play_sound("Death")
 
 	if kame.player_data.player_direction not in the_death_states:
 		push_warning("%s is not one of the four directions check deathstate.gd" % kame.player_data.player_direction)
+		AudioBus.play_sound("Death")
 		animated_sprite.play(the_death_states["up"])
 		return
 
 	#do not use this if warning is pushed.
+	AudioBus.play_sound("Death")
 	animated_sprite.play(the_death_states[kame.player_data.player_direction])
 
 func _on_exit() -> void:
