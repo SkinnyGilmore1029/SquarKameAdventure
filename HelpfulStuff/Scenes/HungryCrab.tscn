@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://b8h3i45wfc3u0"]
+
+[node name="HungryCrab" type="CharacterBody2D" unique_id=1021733755]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1643227967]

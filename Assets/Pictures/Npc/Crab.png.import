@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d12de7qrpk6ex"
-path="res://.godot/imported/fly_sheet.png-99ffd0a698670a66fe9472568ae37a4a.ctex"
+uid="uid://drt41nqff6csg"
+path="res://.godot/imported/Crab.png-8251d033c585c0d3b3a08862815280ba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Pictures/Npc/fly_sheet.png"
-dest_files=["res://.godot/imported/fly_sheet.png-99ffd0a698670a66fe9472568ae37a4a.ctex"]
+source_file="res://Assets/Pictures/Npc/Crab.png"
+dest_files=["res://.godot/imported/Crab.png-8251d033c585c0d3b3a08862815280ba.ctex"]
 
 [params]
 

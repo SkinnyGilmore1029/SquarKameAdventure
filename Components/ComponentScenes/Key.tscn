@@ -4,8 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://c2e3ty0mw0e8e" path="res://Assets/Pictures/HelpfulThings/newkey.png" id="2_rujnx"]
 [ext_resource type="PackedScene" uid="uid://bdmqarfmbfn62" path="res://Components/ComponentScenes/Collectable.tscn" id="3_xery3"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_830d4"]
-size = Vector2(36.000023, 11.000007)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2v2ty"]
+radius = 7.5000052
+height = 56.00003
 
 [node name="Key" type="Node2D" unique_id=390543750]
 y_sort_enabled = true
@@ -20,5 +21,6 @@ collision_layer = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Collectable" unique_id=581383500]
 position = Vector2(1.9999998, -1.5000002)
+rotation = 1.5707964
 scale = Vector2(0.9999994, 0.9999994)
-shape = SubResource("RectangleShape2D_830d4")
+shape = SubResource("CapsuleShape2D_2v2ty")
