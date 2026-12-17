@@ -1,9 +1,16 @@
 class_name ScreenTransitions
 extends CanvasLayer
 
+const FADE_DURATION: float = 3.0
+const COMPLETE_LABEL_DELAY: float = 0.5
+const LEVEL_LABEL_DELAY: float = 1.0
 
-var player_node: Node2D
 var kame_playing: MainKame
+@onready var level_title_label: Label = $LevelCompleteContainer/HBoxContainer/LevelTitleLabel
+var _saved_state_machine_mode: Node.ProcessMode = Node.PROCESS_MODE_INHERIT
+var _saved_sprite_mode: Node.ProcessMode = Node.PROCESS_MODE_INHERIT
+var _has_saved_player_modes: bool = false
+
 
 func _ready() -> void:
 	visible = false
@@ -11,112 +18,136 @@ func _ready() -> void:
 	kame_playing = await get_kame_playing()
 
 
-#I want this one to make the background go from the pure black and words showing not being able to see the level. so black fades in.
+## Fades to black and shows the destination level card.
 func fade_in(level: int) -> void:
 	visible = true
 	AudioBus.background_music.stop()
 	kame_playing = await get_kame_playing()
-	kame_playing.state_machine.process_mode = Node.PROCESS_MODE_DISABLED
-	kame_playing.animated_sprite.process_mode = Node.PROCESS_MODE_DISABLED
-	get_tree().paused = true
-	var transition_tween = create_tween()
-	#Grab the value of the current level before changing it. I want to show the last level number on the screen.
-	%FadeRect.modulate.a = 0.0
-	%LevelLabelsContainer.modulate.a = 0.0
-	%LevelCompleteContainer.modulate.a = 0.0
-	set_labels(level)
-	transition_tween.tween_property(
-		%FadeRect,
-		"modulate:a",
-		1.0,
-		3.0
-	)
 
-	transition_tween.parallel().tween_property(
+	if kame_playing != null:
+		_save_player_process_modes()
+		kame_playing.state_machine.process_mode = Node.PROCESS_MODE_DISABLED
+		kame_playing.animated_sprite.process_mode = Node.PROCESS_MODE_DISABLED
+
+	_set_transition_alpha(0.0)
+	set_labels(level)
+	get_tree().paused = true
+
+	var tween := _new_transition_tween()
+	tween.tween_property(%FadeRect, "modulate:a", 1.0, FADE_DURATION)
+	tween.parallel().tween_property(
 		%LevelCompleteContainer,
 		"modulate:a",
 		1.0,
 		2.5
-	).set_delay(0.5)
-
-
-	transition_tween.parallel().tween_property(
+	).set_delay(COMPLETE_LABEL_DELAY)
+	tween.parallel().tween_property(
 		%LevelLabelsContainer,
 		"modulate:a",
 		1.0,
 		1.0
-	).set_delay(1.0)
-	await transition_tween.finished
+	).set_delay(LEVEL_LABEL_DELAY)
+	await tween.finished
 
 
-#I want this one to make the background go from the pure black and words showing to being able to see the level. so black fades out to level.
+## Fades from the level card back to gameplay.
 func fade_out() -> void:
 	SignalHub.just_started_level.emit()
 	visible = true
-	var transition_tween = create_tween()
-	%LevelLabelsContainer.modulate.a = 1.0
-	%LevelCompleteContainer.modulate.a = 1.0
-	%FadeRect.modulate.a = 1.0
-	transition_tween.tween_property(
+	_set_transition_alpha(1.0)
+
+	var tween := _new_transition_tween()
+	tween.tween_property(
 		%LevelLabelsContainer,
 		"modulate:a",
 		0.0,
-		3.0
+		FADE_DURATION
 	)
-
-	transition_tween.parallel().tween_property(
+	tween.parallel().tween_property(
 		%LevelCompleteContainer,
 		"modulate:a",
 		0.0,
-		3.0
-	).set_delay(0.5)
-
-
-	transition_tween.parallel().tween_property(
+		FADE_DURATION
+	).set_delay(COMPLETE_LABEL_DELAY)
+	tween.parallel().tween_property(
 		%FadeRect,
 		"modulate:a",
 		0.0,
-		3.0
-	).set_delay(1.0)
-	await transition_tween.finished
+		FADE_DURATION
+	).set_delay(LEVEL_LABEL_DELAY)
+	await tween.finished
+
 	visible = false
 	get_tree().paused = false
-	kame_playing.state_machine.process_mode = Node.PROCESS_MODE_ALWAYS
-	kame_playing.animated_sprite.process_mode = Node.PROCESS_MODE_ALWAYS
+	_restore_player_process_modes()
 	AudioBus.play_background()
+
+
+func _new_transition_tween() -> Tween:
+	var tween := create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	return tween
+
+
+func _set_transition_alpha(alpha: float) -> void:
+	%FadeRect.modulate.a = alpha
+	%LevelLabelsContainer.modulate.a = alpha
+	%LevelCompleteContainer.modulate.a = alpha
+
+
+func _save_player_process_modes() -> void:
+	_saved_state_machine_mode = kame_playing.state_machine.process_mode
+	_saved_sprite_mode = kame_playing.animated_sprite.process_mode
+	_has_saved_player_modes = true
+
+
+func _restore_player_process_modes() -> void:
+	if not _has_saved_player_modes or kame_playing == null:
+		return
+	kame_playing.state_machine.process_mode = _saved_state_machine_mode
+	kame_playing.animated_sprite.process_mode = _saved_sprite_mode
+	_has_saved_player_modes = false
+
 
 func get_level_name(level: int) -> String:
 	if level in GameState.level_names:
 		return GameState.level_names[level]
-	else:
-		return "Unknown Level"
+	return "Unknown Level"
+
 
 func set_labels(level: int) -> void:
-	var current: int = GameState.current_level
-	%LevelNumberLabel.text = "%d" % level
+	%LevelNumberLabel.text = str(level)
 	%LevelNameLabel.text = get_level_name(level)
-	%LastLevelNumberLabel.text = "%d" % (current)
+	%LastLevelNumberLabel.text = str(GameState.current_level)
+
 
 func get_kame_playing() -> MainKame:
 	await get_tree().process_frame
+	var current_scene := get_tree().get_current_scene()
+	if current_scene == null:
+		push_warning("No current scene found while looking for the player.")
+		return null
 
-	player_node = get_tree().get_current_scene().get_node("PlayerNode")
+	var player_node := current_scene.get_node_or_null("PlayerNode")
 
-	if player_node.get_child_count() <= 0:
+	if player_node == null or player_node.get_child_count() == 0:
 		push_warning("No Kame found in PlayerNode. Please check the Main scene tree.")
 		return null
 
 	return player_node.get_child(0) as MainKame
 
+
 func not_complete() -> void:
 	%LevelCompleteContainer.visible = false
-	%LevelLabel.text = "LEVEL"
+	level_title_label.text = "LEVEL"
 	%LevelNameLabel.visible = true
+
 
 func completed() -> void:
 	%LevelCompleteContainer.visible = true
-	%LevelLabel.text = "TRAVELING TO LEVEL"
+	level_title_label.text = "TRAVELING TO LEVEL"
 	%LevelNameLabel.visible = false
+
 
 func connect_signals() -> void:
 	SignalHub.just_started_level.connect(not_complete)

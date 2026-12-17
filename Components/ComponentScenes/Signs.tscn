@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cyiprraute3d1"]
+
+[ext_resource type="Texture2D" uid="uid://b1wd6pddcdl5t" path="res://Assets/Pictures/HelpfulThings/Sign.png" id="1_rfxvd"]
+[ext_resource type="Theme" uid="uid://bhdxpajqn25ap" path="res://Resources/ThemeStyles/TextBoxTheme.tres" id="2_kl0bw"]
+[ext_resource type="Theme" uid="uid://d0xtwq324mfpt" path="res://Resources/ThemeStyles/TextLabels.tres" id="3_7o82h"]
+[ext_resource type="Script" uid="uid://v5mq1tab3qli" path="res://Components/ComponentScripts/SignsScript.gd" id="4_6lcan"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ofwj4"]
+size = Vector2(29, 6)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1163924773]
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=303152959]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_rfxvd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=404211175]
+scale = Vector2(0.299163, 0.2634943)
+polygon = PackedVector2Array(-46.79723, -56.927227, 50.13989, -56.927227, 50.13989, 0, 26.741274, 0, 26.741274, 53.132076, -26.741274, 53.132076, -30.083933, 0, -46.79723, 0)
+
+[node name="SignText" type="PanelContainer" parent="." unique_id=1393916340]
+unique_name_in_owner = true
+visible = false
+anchors_preset = -1
+offset_left = -5.0
+offset_top = -44.0
+offset_right = 55.0
+offset_bottom = -16.0
+theme = ExtResource("2_kl0bw")
+theme_type_variation = &"TextBox"
+
+[node name="SignInfo" type="Label" parent="SignText" unique_id=905587314]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("3_7o82h")
+theme_type_variation = &"TextBoxLabels"
+text = "Dig Area"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="." unique_id=960708945]
+position = Vector2(1, -14)
+script = ExtResource("4_6lcan")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1015914485]
+position = Vector2(-1, 31)
+shape = SubResource("RectangleShape2D_ofwj4")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[connection signal="body_exited" from="Area2D" to="Area2D" method="_on_body_exited"]

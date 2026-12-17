@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bqrkuojja4nd0"]
+
+[ext_resource type="Script" uid="uid://cdblqtldayeok" path="res://Managers/EnemyManagers/StaticEnemyLogic.gd" id="1_ffhe1"]
+[ext_resource type="Texture2D" uid="uid://c7447yijuutxa" path="res://Assets/Pictures/Bad Guys/Boats.png" id="1_fq07f"]
+[ext_resource type="Texture2D" uid="uid://b1i8dvemtju5f" path="res://Assets/Pictures/Bad Guys/Rat.png" id="2_5tfk0"]
+[ext_resource type="Resource" uid="uid://b8e3fe6yhy0lk" path="res://Obstacles/BadGuysResources/Boats.tres" id="2_rj6ln"]
+[ext_resource type="PackedScene" uid="uid://bo0jek6xsl8en" path="res://Components/ComponentScenes/DeathCollsion.tscn" id="3_5tfk0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ffhe1"]
+atlas = ExtResource("1_fq07f")
+region = Rect2(0, 64, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rj6ln"]
+atlas = ExtResource("1_fq07f")
+region = Rect2(48, 64, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o0kfj"]
+atlas = ExtResource("1_fq07f")
+region = Rect2(96, 64, 48, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kmwyf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ffhe1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rj6ln")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o0kfj")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5tfk0"]
+size = Vector2(24.5, 12.5)
+
+[node name="Boat" type="CharacterBody2D" unique_id=1146966277]
+scale = Vector2(2, 2)
+collision_layer = 16
+collision_mask = 147
+script = ExtResource("1_ffhe1")
+enemy_data = ExtResource("2_rj6ln")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=303386311]
+sprite_frames = SubResource("SpriteFrames_kmwyf")
+autoplay = "default"
+frame_progress = 0.31883022
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1683310730]
+position = Vector2(-1.0000019, -7)
+scale = Vector2(0.234375, 0.3125)
+texture = ExtResource("2_5tfk0")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=287659234]
+position = Vector2(-1.25, 3.75)
+shape = SubResource("RectangleShape2D_5tfk0")
+
+[node name="DeathCollsion" parent="." unique_id=341762157 instance=ExtResource("3_5tfk0")]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="DeathCollsion" unique_id=1367096396]
+polygon = PackedVector2Array(-15.5, -2, -3, -16.5, 4.5, -13.5, 7, -5, 13, -2.5, 13, 5.5, 10.5, 11, -11.5, 11, -17, 5.5)
+
+[connection signal="body_entered" from="DeathCollsion" to="DeathCollsion" method="_on_body_entered"]

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://b8e3fe6yhy0lk"]
+
+[ext_resource type="Script" uid="uid://bcmycs6es7mw0" path="res://Managers/EnemyManagers/EnemyData.gd" id="1_ushe3"]
+
+[resource]
+script = ExtResource("1_ushe3")
+enemy_type = "Boat"
+speed = 150
+speed_offset = 50
+metadata/_custom_type_script = "uid://bcmycs6es7mw0"
