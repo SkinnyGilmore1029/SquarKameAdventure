@@ -1,6 +1,25 @@
-# Godot 4+ specific ignores
+# Godot cache
 .godot/
+
+# Generated Android build
 /android/
 
-#VS code settings
+# Generated translations
+*.translation
+
+# VS Code
 .vscode/
+
+# C# / Mono (if used)
+.mono/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
+
+# Exported games (if stored here)
+/builds/
