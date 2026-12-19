@@ -60,6 +60,18 @@ folder_colors={
 "res://TheLevels/": "purple"
 }
 
+[importer_defaults]
+
+aseprite_wizard.plugin.spriteframes={
+"animation/round_fps": true,
+"layer/exclude_layers_pattern": "",
+"layer/only_visible_layers": false,
+"sheet/frame_padding": 0,
+"sheet/scale": 1,
+"sheet/sheet_columns": 12,
+"sheet/sheet_type": "columns"
+}
+
 [input]
 
 ui_accept={

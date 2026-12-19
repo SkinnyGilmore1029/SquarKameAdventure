@@ -9,8 +9,8 @@
 radius = 10.793516
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_830d4"]
-radius = 14.0
-height = 38.0
+radius = 13.0
+height = 32.0
 
 [node name="HintFrog" type="Node2D" unique_id=1870643998]
 y_sort_enabled = true
@@ -46,12 +46,12 @@ shape = SubResource("CircleShape2D_830d4")
 debug_color = Color(0.972549, 0.47058824, 0.38431373, 0.9137255)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1034430276]
-position = Vector2(5.5, -33)
+position = Vector2(-1, 0)
 collision_layer = 4
 script = ExtResource("2_xepa7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=499702192]
-position = Vector2(-7, 32)
+position = Vector2(1, 5)
 shape = SubResource("CapsuleShape2D_830d4")
 debug_color = Color(0.74753356, 0.29021192, 0.6677109, 0.41960785)
 

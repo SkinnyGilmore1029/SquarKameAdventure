@@ -25,7 +25,8 @@ var audio_book: Dictionary[String, Array ] = {
 	"Mushroom" : [power_up_sfx, .85],
 	"Cherries" : [power_up_sfx, 1.2],
 	"GreenApple" : [power_up_sfx, .65],
-	"Pear" : [power_up_sfx, 1.5]
+	"Pear" : [power_up_sfx, 1.5],
+	"Dragon Fruit" : [power_up_sfx, 2.0],
 }
 
 func _ready() -> void:

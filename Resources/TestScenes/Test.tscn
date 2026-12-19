@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://ceypumajwrbll" path="res://Obstacles/Pushables/PushRock.tscn" id="4_3df30"]
 [ext_resource type="Script" uid="uid://cd3i6dd8ykxv6" path="res://Resources/TestScenes/area_2d.gd" id="4_30y04"]
 [ext_resource type="Script" uid="uid://gm7v6medld3l" path="res://Resources/TestScenes/testscript.gd" id="5_jug5a"]
-[ext_resource type="SpriteFrames" uid="uid://crgs3dcm017es" path="res://Assets/AespriteAnimations/cauldren_Layer 1.ase_layer" id="7_3e8gj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jug5a"]
 size = Vector2(44, 36)
@@ -49,12 +48,6 @@ script = ExtResource("5_jug5a")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1348609319]
 position = Vector2(33, 105)
 shape = SubResource("RectangleShape2D_3df30")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1800020084]
-sprite_frames = ExtResource("7_3e8gj")
-autoplay = "default"
-frame = 2
-frame_progress = 0.9733284
 
 [connection signal="body_entered" from="PushRock/Area2D" to="PushRock/Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

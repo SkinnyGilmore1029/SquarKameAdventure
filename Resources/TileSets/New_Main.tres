@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cv84ppmxvppc0" path="res://Assets/Pictures/Backgrounds/Water.png" id="4_bm3xj"]
 [ext_resource type="Texture2D" uid="uid://cg7vjnqu0wlal" path="res://Assets/Pictures/Backgrounds/Water Objects.png" id="5_bm3xj"]
 [ext_resource type="Texture2D" uid="uid://cihm0j61nar87" path="res://Assets/Pictures/Backgrounds/desert_demo_objects.png" id="7_bln3s"]
+[ext_resource type="Texture2D" uid="uid://bgpjojsmrcrd4" path="res://Assets/Pictures/Backgrounds/fences.png" id="7_bm3xj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xisdv"]
 texture = ExtResource("1_lkyxs")
@@ -1262,6 +1263,41 @@ texture = ExtResource("7_bln3s")
 5:4/0 = 0
 4:4/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ofp4w"]
+texture = ExtResource("7_bm3xj")
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.5971746, -6.115196, 3.057598, -5.3957615, 2.5180225, 3.4173164, -2.1583052, 2.8777409)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.5971746, -6.115196, 8, -4.3166084, 8, 2.3381653, -2.1583052, 2.8777409)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-0.71943474, -6.115196, 8, -4.3166084, 8, 2.3381653, -0.35971832, 1.7985878, -8, 2.3381653, -8, -3.057598)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(2.5180225, -6.2950554, 2.877739, 2.6978817, -8, 2.3381653, -8, -3.057598)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(2.5180225, -6.2950554, 2.877739, 2.6978817, -8, 2.3381653, -8, -3.057598)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(2.877739, -6.4749126, 8, -3.2374554, 8, 1.6187286, 2.5180225, 1.4388714, -2.3381634, 1.978447, -8, 2.3381653, -8, -3.057598, -1.978446, -6.2950554)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(2.877739, -6.4749126, 8, -3.2374554, 8, 1.6187286, 2.5180225, 1.4388714, -2.3381634, 1.978447, -1.978446, -6.2950554)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-1.7985878, -8, 1.6187286, -8, 3.2374573, 3.7770348, -2.3381634, 3.2374573)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-2.1583052, -5.3957615, 3.057598, -5.3957615, 1.4388695, 8, -1.4388704, 8)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-2.1583052, -5.3957615, 3.057598, -5.3957615, 1.4388695, 8, -1.4388704, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(2.877739, -6.4749126, 8, -3.2374554, 8, 1.6187286, 2.5180225, 1.4388714, 0.17985916, 8, -2.3381634, 1.978447, -1.978446, -6.2950554)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(2.877739, -6.4749126, 8, -3.2374554, 8, 1.6187286, 2.5180225, 1.4388714, 0.17985916, 8, -2.3381634, 1.978447, -8, 1.7985878, -8, -2.877739, -1.978446, -6.2950554)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(2.877739, -6.4749126, 8, -3.2374554, 8, 1.6187286, 2.5180225, 1.4388714, -0.17985916, 8, -2.3381634, 1.978447, -8, 2.3381653, -8, -3.057598, -1.978446, -6.2950554)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(2.877739, -6.4749126, 8, -3.2374554, 8, 1.6187286, 2.5180225, 1.4388714, 0.17985916, 8, -2.3381634, 1.978447, -1.978446, -6.2950554, 0.17985916, -8)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(2.877739, -6.4749126, 2.877739, 2.6978817, -0.17985916, 8, -2.3381634, 1.978447, -8, 2.3381653, -8, -3.057598, -1.978446, -6.2950554)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(2.877739, -6.4749126, 2.877739, 2.6978817, -0.17985916, 8, -2.3381634, 1.978447, -8, 2.3381653, -8, -3.057598, -1.7985878, -5.755478)
+
 [resource]
 physics_layer_0/collision_layer = 2
 physics_layer_0/collision_mask = 273
@@ -1281,3 +1317,4 @@ sources/3 = SubResource("TileSetAtlasSource_dgx8n")
 sources/4 = SubResource("TileSetAtlasSource_lgnmf")
 sources/5 = SubResource("TileSetAtlasSource_1jsrb")
 sources/6 = SubResource("TileSetAtlasSource_545m2")
+sources/7 = SubResource("TileSetAtlasSource_ofp4w")
