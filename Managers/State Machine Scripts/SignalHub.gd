@@ -11,6 +11,9 @@ signal update_current_score(value: int)
 signal points_collected(value: int)
 signal update_high_score(value: int)
 
+#-----------------CutSceneSignals-------------------
+signal chase_bad_guy
+
 #-----------------Collectables------------------------
 signal key_collected(new_count: int)
 signal change_key_count(new_count: int)

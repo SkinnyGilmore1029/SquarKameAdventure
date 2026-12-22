@@ -11,6 +11,8 @@ var level_selected: int
 var hot_level:bool = false
 var selected_kame: String
 var difficulty_selected: String
+
+#Sceen paths for the game. These are used to change scenes in the game.
 var title_screen: String = "uid://fmn5jj0te8hq"
 var level_select: String = "uid://v4fln0cu66pt"
 var difficulty_screen: String = "uid://ds1uae5q7vrdm"
@@ -19,6 +21,7 @@ var main_scene: String = "uid://hplj1vo1ekeb"
 var option_screen: String = "uid://cvtf7vmffcrls"
 var control_screen: String = "uid://dogo776r3ausw"
 var game_over_screen: String = "uid://cmo6w3y7nvd4h"
+var starting_cutscene: String = "uid://8f6ws2xtvdrm"
 
 var level_names: Dictionary[int, String] = {
     1 : "Apple Road",

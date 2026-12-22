@@ -6,19 +6,20 @@ func _ready() -> void:
 	%NormalButton.grab_focus()
 
 func _on_easy_button_pressed() -> void:
+	PlayerGlobals.speed = 280.0
 	PlayerGlobals.players_lives = 99
 	SignalHub.one_up_collected.emit(PlayerGlobals.players_lives)
 	GameState.difficulty_selected = "Easy"
 	get_tree().change_scene_to_file(GameState.character_select)
 
 func _on_normal_button_pressed() -> void:
-	PlayerGlobals.players_lives  = 10
+	PlayerGlobals.players_lives  = 20
 	SignalHub.one_up_collected.emit(PlayerGlobals.players_lives)
 	GameState.difficulty_selected = "Normal"
 	get_tree().change_scene_to_file(GameState.character_select)
 
 func _on_hard_button_pressed() -> void:
-	PlayerGlobals.players_lives  = 3
+	PlayerGlobals.players_lives  = 5
 	SignalHub.one_up_collected.emit(PlayerGlobals.players_lives)
 	GameState.difficulty_selected = "Hard"
 	get_tree().change_scene_to_file(GameState.character_select)

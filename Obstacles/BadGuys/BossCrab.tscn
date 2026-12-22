@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c8ps0df6y6ypk"]
+
+[ext_resource type="Texture2D" uid="uid://drt41nqff6csg" path="res://Assets/Pictures/Npc/Crab.png" id="1_f1ks0"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ofi3q"]
+radius = 30.0
+height = 154.0
+
+[node name="BossCrab" type="CharacterBody2D" unique_id=1976100807]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2054364634]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_f1ks0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=868385502]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_ofi3q")

@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://bd1n6wfxc7r4w"]
+
+[ext_resource type="Script" uid="uid://edovl68y43vr" path="res://SquarKames/KamesScripts/girl_kame.gd" id="1_jvct3"]
+[ext_resource type="Texture2D" uid="uid://dhjyvmeaaj48v" path="res://Assets/Pictures/Npc/girl_green_kame.png" id="1_k6rbi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jvct3"]
+atlas = ExtResource("1_k6rbi")
+region = Rect2(0, 150, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aqkey"]
+atlas = ExtResource("1_k6rbi")
+region = Rect2(50, 150, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ph33g"]
+atlas = ExtResource("1_k6rbi")
+region = Rect2(100, 150, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ve1e7"]
+atlas = ExtResource("1_k6rbi")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bsuic"]
+atlas = ExtResource("1_k6rbi")
+region = Rect2(50, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bx6k3"]
+atlas = ExtResource("1_k6rbi")
+region = Rect2(100, 0, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5b2nt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jvct3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aqkey")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ph33g")
+}],
+"loop": 1,
+"name": &"Down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ve1e7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bsuic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bx6k3")
+}],
+"loop": 1,
+"name": &"Up",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k6rbi"]
+size = Vector2(20, 17)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jvct3"]
+
+[node name="GirlGreen" type="RigidBody2D" unique_id=1307404571]
+gravity_scale = 0.0
+linear_damp = 100.0
+angular_damp = 100.0
+script = ExtResource("1_jvct3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1664166864]
+sprite_frames = SubResource("SpriteFrames_5b2nt")
+animation = &"Up"
+autoplay = "Up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=972961201]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_k6rbi")
+
+[node name="GirlPin" type="PinJoint2D" parent="." unique_id=162515352]
+
+[node name="PinArea" type="Area2D" parent="." unique_id=110966087]
+position = Vector2(0, 13)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PinArea" unique_id=1200721760]
+shape = SubResource("RectangleShape2D_jvct3")
+debug_color = Color(0.88235295, 0.33333334, 0, 0.5921569)
+
+[connection signal="body_entered" from="PinArea" to="." method="_on_pin_area_body_entered"]

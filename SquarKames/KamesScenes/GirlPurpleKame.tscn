@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://cg8qamodvscpk"]
+
+[ext_resource type="Script" uid="uid://edovl68y43vr" path="res://SquarKames/KamesScripts/girl_kame.gd" id="1_ixkoy"]
+[ext_resource type="Texture2D" uid="uid://dj46fhq6on0sq" path="res://Assets/Pictures/Npc/girl_purlpe.png" id="1_prwa8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ixkoy"]
+atlas = ExtResource("1_prwa8")
+region = Rect2(0, 150, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bkb17"]
+atlas = ExtResource("1_prwa8")
+region = Rect2(50, 150, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_re0pj"]
+atlas = ExtResource("1_prwa8")
+region = Rect2(100, 150, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_es5cb"]
+atlas = ExtResource("1_prwa8")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_53qaw"]
+atlas = ExtResource("1_prwa8")
+region = Rect2(50, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grw16"]
+atlas = ExtResource("1_prwa8")
+region = Rect2(100, 0, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wjkcl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ixkoy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bkb17")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_re0pj")
+}],
+"loop": 1,
+"name": &"Down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_es5cb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_53qaw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_grw16")
+}],
+"loop": 1,
+"name": &"Up",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prwa8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ixkoy"]
+
+[node name="GirlPurple" type="RigidBody2D" unique_id=1307404571]
+gravity_scale = 0.0
+linear_damp = 100.0
+angular_damp = 100.0
+script = ExtResource("1_ixkoy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1868019951]
+sprite_frames = SubResource("SpriteFrames_wjkcl")
+animation = &"Up"
+autoplay = "Up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1851915356]
+shape = SubResource("RectangleShape2D_prwa8")
+
+[node name="GirlPin" type="PinJoint2D" parent="." unique_id=1181958075]
+
+[node name="PinArea" type="Area2D" parent="." unique_id=96115971]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PinArea" unique_id=619210046]
+position = Vector2(0, 13)
+shape = SubResource("RectangleShape2D_ixkoy")
+debug_color = Color(0.88235295, 0.33333334, 0, 0.5921569)
+
+[connection signal="body_entered" from="PinArea" to="." method="_on_pin_area_body_entered"]

@@ -46,12 +46,19 @@ var camera_limits: Dictionary = {
 		"Left" : -480,
 		"Right" : 2033
 	},
+	"Starting CutScene" : {
+		"Top" : 65,
+		"Bottom" : 592,
+		"Left" : 0,
+		"Right" : 640
+	}
 }
 
 func _ready() -> void:
 	connect_all_signals()
 	set_camera_position()
 	set_player_data()
+
 
 func died() -> void:
 	$StateMachine.transition_to("Death")
@@ -78,6 +85,7 @@ func connect_all_signals() -> void:
 	SignalHub.key_used.connect(take_key)
 	SignalHub.one_up_global.connect(add_oneup)
 	SignalHub.update_current_score.connect(add_to_score)
+	SignalHub.chase_bad_guy.connect(cut_scene_movement)
 
 func new_level_pos(level_name: String) -> void:
 	self.global_position = player_data.spawn_position
@@ -94,3 +102,6 @@ func set_camera_position() -> void:
 	player_camera.limit_bottom = camera_limits[current_camera_set]["Bottom"]
 	player_camera.limit_top = camera_limits[current_camera_set]["Top"]
 	player_camera.limit_left = camera_limits[current_camera_set]["Left"]
+
+func cut_scene_movement() -> void:
+	animated_sprite.play("MovingDown")

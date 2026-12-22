@@ -25,6 +25,8 @@ func _on_level_6_button_pressed() -> void:
 	set_game_state(6)
 
 func _on_back_button_pressed() -> void:
+	GameState.picking_level = false
+	GameState.current_level = 1
 	the_tree.change_scene_to_file(GameState.title_screen)
 
 

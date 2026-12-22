@@ -30,9 +30,9 @@ func change_level(new_level: int, is_starting_level: bool = false) -> void:
 	# Set this before fade_in so the completion banner cannot appear during the transition.
 	if is_starting_level:
 		SignalHub.just_started_level.emit()
-	#Make the screen black before we change the level.
-	#gets stuck here?
-	await screen_transitions.fade_in(new_level)
+	# Startup already has a black screen while the first level loads.
+	if not is_starting_level:
+		await screen_transitions.fade_in(new_level)
 
 	#pause here
 	#Get the Level Parent Node
@@ -45,17 +45,16 @@ func change_level(new_level: int, is_starting_level: bool = false) -> void:
 	var next_level: PackedScene = load(level_info["scene"])
 	var next_level_instance = next_level.instantiate()
 
-	#Put the new level in the Levels Node in MainGame.
-	levels_node.add_child(next_level_instance)
-
-	#change the players spawn postion
+	#Set the new level data
 	PlayerGlobals.spawn_position = level_info["spawn"]
-	SignalHub.change_level_number.emit(new_level)
 	GameState.current_level = new_level
 	GameState.hot_level = level_info["hot"]
 
-	#Tell everything connected to the signal we changed the level.
+	#Put the new level in the Levels Node in MainGame.
+	levels_node.add_child(next_level_instance)
+
+	#Notify other nodes that the level has changed.
+	SignalHub.change_level_number.emit(new_level)
 	SignalHub.changed_levels.emit(next_level_instance.name)
-	#makes the screen fade back in after we change the level.
-	#unpause here?
+
 	await screen_transitions.fade_out()

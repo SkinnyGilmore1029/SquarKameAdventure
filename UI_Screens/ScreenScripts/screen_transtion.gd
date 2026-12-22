@@ -4,6 +4,7 @@ extends CanvasLayer
 const FADE_DURATION: float = 3.0
 const COMPLETE_LABEL_DELAY: float = 0.5
 const LEVEL_LABEL_DELAY: float = 1.0
+const TRANSITION_TIME_SCALE: float = 1.5
 
 var kame_playing: MainKame
 @onready var level_title_label: Label = $LevelCompleteContainer/HBoxContainer/LevelTitleLabel
@@ -16,6 +17,22 @@ func _ready() -> void:
 	visible = false
 	connect_signals()
 	kame_playing = await get_kame_playing()
+
+
+## Covers the screen while the first level is loaded.
+func prepare_initial_level(level: int, player: MainKame) -> void:
+	kame_playing = player
+	if kame_playing != null:
+		_save_player_process_modes()
+		kame_playing.state_machine.process_mode = Node.PROCESS_MODE_DISABLED
+		kame_playing.animated_sprite.process_mode = Node.PROCESS_MODE_DISABLED
+
+	AudioBus.background_music.stop()
+	not_complete()
+	set_labels(level)
+	_set_transition_alpha(1.0)
+	visible = true
+	get_tree().paused = true
 
 
 ## Fades to black and shows the destination level card.
@@ -86,6 +103,7 @@ func fade_out() -> void:
 func _new_transition_tween() -> Tween:
 	var tween := create_tween()
 	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.set_speed_scale(1.0 / TRANSITION_TIME_SCALE)
 	return tween
 
 

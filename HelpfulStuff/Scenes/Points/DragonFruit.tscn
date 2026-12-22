@@ -2,7 +2,11 @@
 
 [ext_resource type="Script" uid="uid://i7o3f4j1xhvt" path="res://Components/ComponentScripts/TreasureCollectable.gd" id="1_5doq5"]
 [ext_resource type="Texture2D" uid="uid://ifpbww522cv8" path="res://Assets/Pictures/Points/fruit.png" id="1_drd16"]
+[ext_resource type="Shader" uid="uid://b5a67mbydgiwh" path="res://Resources/Shaders/Floating.gdshader" id="1_frhl1"]
 [ext_resource type="Resource" uid="uid://vyikdi6pn4me" path="res://HelpfulStuff/HelpfulResources/DragonFruit.tres" id="2_frhl1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jggul"]
+shader = ExtResource("1_frhl1")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ruqg4"]
 atlas = ExtResource("1_drd16")
@@ -11,6 +15,7 @@ region = Rect2(2, 34, 11, 13)
 [sub_resource type="CircleShape2D" id="CircleShape2D_drd16"]
 
 [node name="DragonFruit" type="Area2D" unique_id=593073295]
+material = SubResource("ShaderMaterial_jggul")
 scale = Vector2(1.5, 1.5)
 script = ExtResource("1_5doq5")
 treasure_data = ExtResource("2_frhl1")
