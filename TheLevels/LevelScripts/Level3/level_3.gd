@@ -5,7 +5,8 @@ extends Node2D
 @onready var hint_frog_text := $Helpful/Hints/HintFrog/HintPanel/Label
 @onready var hint_frog2_text := $Helpful/Hints/HintFrog2/HintPanel/Label
 @onready var hint_frog3_text := $Helpful/Hints/HintFrog3/HintPanel/Label
-@onready var key_3 := $Keys/Key3
+@onready var bush: StaticBody2D = $Locks/MagicBush
+
 
 var strawberries_offered: int = 0
 
@@ -30,8 +31,7 @@ func _set_level_data() -> void:
 		"Truck" : [200, 230, 250],
 		"DoubleBus" : [180, 210, 230],
 	}
-	key_3.visible = false
-	key_3.get_node("Collectable/CollisionShape2D").set_deferred("disabled", true)
+
 
 func _set_hint_text() -> void:
 	hint_frog_text.text = "The beetles are guarding a key."
@@ -42,6 +42,5 @@ func _set_hint_text() -> void:
 func take_offering() -> void:
 	strawberries_offered += 1
 	if strawberries_offered == 3:
-		key_3.visible = true
-		key_3.get_node("Collectable/CollisionShape2D").set_deferred("disabled", false)
+		bush.bush_done()
 

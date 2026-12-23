@@ -11,7 +11,8 @@ region = Rect2(144, 48, 32, 32)
 size = Vector2(53, 53)
 
 [node name="MagicBush" type="StaticBody2D" unique_id=1719157423]
-collision_layer = 64
+collision_layer = 2
+collision_mask = 17
 script = ExtResource("1_2ea3f")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1039947785]

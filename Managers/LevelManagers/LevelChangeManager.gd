@@ -5,7 +5,7 @@ extends Node
 var level_scenes: Dictionary[int, Dictionary] = {
 	1: {"scene": "uid://cwfs2ns82em0t", "spawn": Vector2(560, 768), "hot": false},
 	2: {"scene": "uid://cv3d6174wv0hf", "spawn": Vector2(92, 715), "hot": false},
-	3: {"scene": "uid://c77ifyeeukjyu", "spawn": Vector2(126, -589), "hot": false},
+	3: {"scene": "uid://c77ifyeeukjyu", "spawn": Vector2(280, -612), "hot": false},
 	4: {"scene": "uid://vfwiikimqml7", "spawn": Vector2(704, 63), "hot": true},
 	5: {"scene": "uid://bwkcegbs3yfqd", "spawn": Vector2(146, 2056), "hot": true},
 	6: {"scene": "uid://b3pv0p5ojwuoo", "spawn": Vector2(561, -290), "hot": false},
