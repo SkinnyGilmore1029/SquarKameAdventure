@@ -34,9 +34,9 @@ func _set_level_data() -> void:
 
 
 func _set_hint_text() -> void:
-	hint_frog_text.text = "The beetles are guarding a key."
-	hint_frog2_text.text = "You have to be brave.\nGo against the traffic.\nThere is a key at the\n end of the road."
-	hint_frog3_text.text = "Try pushing stuff around.\nIt may lead to a key!"
+	hint_frog_text.text = "Welcome to the Bettle Forest.\nBoss Crab gave them a key!"
+	hint_frog2_text.text = "Don't get splatted!\nThere is lots of Road Work in the way."
+	hint_frog3_text.text = "There are some hungry Whales in this lake.\n Feed them to continue!"
 
 
 func take_offering() -> void:

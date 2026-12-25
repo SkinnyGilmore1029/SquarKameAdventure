@@ -43,7 +43,7 @@ layout_mode = 2
 
 [node name="LevelCompleteLabel" type="Label" parent="LevelCompleteContainer/HBoxContainer" unique_id=1621075833]
 layout_mode = 2
-text = "COMPLETE!"
+text = "COMPLETED!"
 
 [node name="LevelLabelsContainer" type="PanelContainer" parent="." unique_id=719905031]
 unique_name_in_owner = true

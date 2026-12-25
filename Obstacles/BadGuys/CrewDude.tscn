@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://bjakd0lrlpvxl"]
+
+[ext_resource type="Texture2D" uid="uid://uad03ja80ejr" path="res://Assets/Pictures/Bad Guys/ConsturctionGuy.png" id="1_1bea3"]
+[ext_resource type="Script" uid="uid://cdblqtldayeok" path="res://Managers/EnemyManagers/StaticEnemyLogic.gd" id="1_7dwdf"]
+[ext_resource type="Resource" uid="uid://bh05lnf04iudn" path="res://Obstacles/BadGuysResources/CrewDudes.tres" id="2_e378g"]
+[ext_resource type="PackedScene" uid="uid://bo0jek6xsl8en" path="res://Components/ComponentScenes/DeathCollsion.tscn" id="4_e378g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e378g"]
+atlas = ExtResource("1_1bea3")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kjc1m"]
+atlas = ExtResource("1_1bea3")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2b2s3"]
+atlas = ExtResource("1_1bea3")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kjc1m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e378g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kjc1m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2b2s3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wasnn"]
+radius = 2.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e378g"]
+radius = 7.0
+height = 32.0
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_kjc1m"]
+a = Vector2(-1, -2)
+b = Vector2(12, 11)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dgkou"]
+radius = 1.4134588
+height = 14.13459
+
+[node name="CrewDude" type="CharacterBody2D" unique_id=511182696]
+collision_layer = 16
+collision_mask = 402
+script = ExtResource("1_7dwdf")
+enemy_data = ExtResource("2_e378g")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1345888368]
+sprite_frames = SubResource("SpriteFrames_kjc1m")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1541279055]
+position = Vector2(5, 0)
+shape = SubResource("CapsuleShape2D_wasnn")
+debug_color = Color(0, 0.3137255, 0.75686276, 0.6431373)
+
+[node name="DeathCollsion" parent="." unique_id=341762157 instance=ExtResource("4_e378g")]
+scale = Vector2(-1, 1)
+
+[node name="Body" type="CollisionShape2D" parent="DeathCollsion" unique_id=1130497938]
+position = Vector2(-6, 0)
+shape = SubResource("CapsuleShape2D_e378g")
+
+[node name="BroomHandle" type="CollisionShape2D" parent="DeathCollsion" unique_id=676377989]
+position = Vector2(-1, 0)
+shape = SubResource("SegmentShape2D_kjc1m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathCollsion" unique_id=519071727]
+position = Vector2(11, 11)
+rotation = 0.818068
+shape = SubResource("CapsuleShape2D_dgkou")
+
+[connection signal="body_entered" from="DeathCollsion" to="DeathCollsion" method="_on_body_entered"]

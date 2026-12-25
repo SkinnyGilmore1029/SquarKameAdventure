@@ -112,6 +112,10 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bm3xj"]
+radius = 5.666667
+height = 13.333336
+
 [node name="Scorpian" type="CharacterBody2D" unique_id=773741873]
 y_sort_enabled = true
 scale = Vector2(3, 3)
@@ -125,9 +129,9 @@ sprite_frames = SubResource("SpriteFrames_7xxay")
 animation = &"up"
 autoplay = "up"
 
-[node name="WallCollision" type="CollisionPolygon2D" parent="." unique_id=1417633356]
-position = Vector2(2.6666667, 5.666667)
-polygon = PackedVector2Array(-3.6666667, -4.666667, -4.666667, -5.666667, -6, -6.666667, -6.666667, -4.666667, -3, -1.666667, -5.666667, -0.666667, -7.666667, 1.333333, -7.666667, 4, -6, 7.333333, 0.33333325, 7.333333, 2.3333333, 5.333333, 3.3333333, 2.333333, 3.3333333, -1.666667, 7.333333, -5.0000005, 6.333333, -6.666667, 4.333333, -4.666667)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=469660232]
+position = Vector2(2, 5.333333)
+shape = SubResource("CapsuleShape2D_bm3xj")
 
 [node name="DeathCollision" parent="." unique_id=341762157 instance=ExtResource("2_lbdst")]
 collision_mask = 17

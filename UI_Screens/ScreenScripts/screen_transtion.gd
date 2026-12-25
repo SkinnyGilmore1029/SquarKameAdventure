@@ -11,6 +11,7 @@ var kame_playing: MainKame
 var _saved_state_machine_mode: Node.ProcessMode = Node.PROCESS_MODE_INHERIT
 var _saved_sprite_mode: Node.ProcessMode = Node.PROCESS_MODE_INHERIT
 var _has_saved_player_modes: bool = false
+var _showing_completion: bool = false
 
 
 func _ready() -> void:
@@ -69,9 +70,13 @@ func fade_in(level: int) -> void:
 
 ## Fades from the level card back to gameplay.
 func fade_out() -> void:
-	SignalHub.just_started_level.emit()
 	visible = true
 	_set_transition_alpha(1.0)
+	if _showing_completion:
+		%LevelCompleteContainer.visible = false
+		%LevelLabelsContainer.visible = true
+		%LevelLabel.text = "TRAVELING TO LEVEL"
+		%LevelNameLabel.visible = true
 
 	var tween := _new_transition_tween()
 	tween.tween_property(
@@ -95,6 +100,7 @@ func fade_out() -> void:
 	await tween.finished
 
 	visible = false
+	SignalHub.just_started_level.emit()
 	get_tree().paused = false
 	_restore_player_process_modes()
 	AudioBus.play_background()
@@ -156,14 +162,19 @@ func get_kame_playing() -> MainKame:
 
 
 func not_complete() -> void:
+	_showing_completion = false
 	%LevelCompleteContainer.visible = false
-	level_title_label.text = "LEVEL"
+	%LevelLabelsContainer.visible = true
+	%LevelLabel.text = "LEVEL"
 	%LevelNameLabel.visible = true
 
 
 func completed() -> void:
+	_showing_completion = true
 	%LevelCompleteContainer.visible = true
-	level_title_label.text = "TRAVELING TO LEVEL"
+	level_title_label.text = "LEVEL"
+	%LevelLabelsContainer.visible = false
+	%LevelLabel.text = "TRAVELING TO LEVEL"
 	%LevelNameLabel.visible = false
 
 

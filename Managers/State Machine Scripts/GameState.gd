@@ -28,7 +28,8 @@ var level_names: Dictionary[int, String] = {
     2 : "Crocodile Creek",
     3 : "Speed Runners Nightmare",
     4 : "Dessert Chaos",
-    5 : "Oasis Run"
+    5 : "Oasis Run",
+    6 : "Kames Cove"
 }
 
 var attached_pins: Array[RigidBody2D] = []
@@ -42,7 +43,7 @@ func connect_all_signals() -> void:
     SignalHub.add_pinned_body.connect(add_body)
     SignalHub.remove_pinned_body.connect(remove_body)
     SignalHub.load_array.connect(transfer_array)
-    SignalHub.look_array.connect(look_inside)
+
 
 func add_body(pin_body: RigidBody2D) -> void:
     if pin_body not in attached_pins:

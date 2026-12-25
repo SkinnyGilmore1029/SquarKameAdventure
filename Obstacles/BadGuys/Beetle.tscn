@@ -38,8 +38,12 @@ animations = [{
 radius = 18.0
 height = 36.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_gc4h4"]
-radius = 21.023796
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kjc1m"]
+radius = 12.0
+height = 54.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2b2s3"]
+height = 34.0
 
 [node name="Beetle" type="CharacterBody2D" unique_id=1329250243]
 y_sort_enabled = true
@@ -58,12 +62,18 @@ position = Vector2(0, 5)
 shape = SubResource("CapsuleShape2D_iuffh")
 
 [node name="DeathCollsion" parent="." unique_id=341762157 instance=ExtResource("2_6pdvy")]
-collision_mask = 1
 
-[node name="DeathCollision" type="CollisionShape2D" parent="DeathCollsion" unique_id=1547697052]
-position = Vector2(0, 6)
-shape = SubResource("CircleShape2D_gc4h4")
-debug_color = Color(0.9745304, 0.1445517, 0.18211839, 0.41960785)
+[node name="DeathCollisionBody" type="CollisionShape2D" parent="DeathCollsion" unique_id=1547697052]
+position = Vector2(2, -1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_kjc1m")
+debug_color = Color(0.9764706, 0.14509805, 0.18039216, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathCollsion" unique_id=951710964]
+position = Vector2(-2, 22)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_2b2s3")
+debug_color = Color(0.9764706, 0.14509805, 0.18039216, 0.41960785)
 
 [node name="Timer" type="Timer" parent="." unique_id=1818845433]
 wait_time = 3.0

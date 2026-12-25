@@ -16,7 +16,7 @@ size = Vector2(44, 22)
 
 [node name="PushLog" type="RigidBody2D" unique_id=3132426]
 collision_layer = 256
-collision_mask = 323
+collision_mask = 339
 gravity_scale = 0.0
 linear_damp = 90.0
 angular_damp = 95.0

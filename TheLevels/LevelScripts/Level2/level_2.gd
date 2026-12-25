@@ -7,8 +7,7 @@ extends Node2D
 @onready var hint_frog_text := $Helpful/HintFrog/HintPanel/Label
 @onready var hint_frog_text2 := $Helpful/HintFrog2/HintPanel/Label
 @onready var bush_1: StaticBody2D = $Bushes/MagicBush
-@onready var bush_2: StaticBody2D = $Bushes/MagicBush2
-@onready var bush_3: StaticBody2D = $Bushes/MagicBush3
+
 
 
 var button_group1: Array[Node2D]
@@ -16,13 +15,11 @@ var button_group2: Array[Node2D]
 
 func _ready() -> void:
 	set_level_up()
+	set_hints()
 	SignalHub.button_pushed_level2.connect(add_to_button_count)
 
 
 func set_level_up() -> void:
-	#set only if picking from level select, otherwise level 1 already set it.
-	hint_frog_text.text = "You must complete the challenge to continue!\nThose Gators are helping the Crab!\n"
-	hint_frog_text2.text = "There must be a way to make\nthese MagicBushes disappear!\n"
 	key.hide()
 	key.get_node("Collectable/CollisionShape2D").set_deferred("disabled", true)
 	key_2.hide()
@@ -38,18 +35,15 @@ func add_to_button_count(button_node: Node2D, parent_node: Node2D) -> void:
 				key.show()
 				key.get_node("Collectable/CollisionShape2D").set_deferred("disabled", false)
 				AudioBus.play_sound("Appear")
-				bush_1.bush_done()
-				hint_frog_text.text = "NIIIIIIIICCCCCCCEEE!!\nYou Bobbed and Weaved like a pro!\n"
+				hint_frog_text.text = "NIIIIIIIICCCCCCCEEE!!\nYou Bobbed and Weaved like a pro!\nYour done with this area now!\n"
 		"ButtonGroup2":
 			button_group2.append(button_node)
-			if button_group2.size() == 3:
-				bush_2.bush_done()
-				bush_3.bush_done()
-				hint_frog_text2.text = "Ummmm they actually pooffed away!\n"
 			if make_key_visible(parent_node_name):
 				key_2.show()
 				key_2.get_node("Collectable/CollisionShape2D").set_deferred("disabled", false)
+				bush_1.bush_done()
 				AudioBus.play_sound("Appear")
+				hint_frog_text2.text = "Be Safe Kame!\n"
 		_:
 			return
 
@@ -58,6 +52,10 @@ func make_key_visible(parent_name: String) -> bool:
 		"ButtonGroup1":
 			return button_group1.size() == 5
 		"ButtonGroup2":
-			return button_group2.size() == 6
+			return button_group2.size() == 7
 		_ :
 			return false
+
+func set_hints() -> void:
+	hint_frog_text.text = "You must complete the challenge to continue!\nTurn all the STARS Green to reveal the key!\n Beware the Gatornare helping the Crab!\n"
+	hint_frog_text2.text = "You must turn the next set of STARS Green\n before you can continue on!\n"
