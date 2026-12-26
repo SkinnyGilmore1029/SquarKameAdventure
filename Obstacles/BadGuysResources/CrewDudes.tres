@@ -4,5 +4,7 @@
 
 [resource]
 script = ExtResource("1_fbytg")
-enemy_type = "Crew"
+enemy_type = "CrewDude"
+speed = 150
+speed_offset = 30
 metadata/_custom_type_script = "uid://bcmycs6es7mw0"

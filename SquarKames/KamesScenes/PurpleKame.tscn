@@ -324,7 +324,7 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_oqwvh"]
-radius = 9.2
+radius = 9.0
 height = 27.999998
 
 [node name="PurpleKame" type="CharacterBody2D" unique_id=846854249]
@@ -332,13 +332,13 @@ y_sort_enabled = true
 collision_mask = 94
 script = ExtResource("1_nhuji")
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=407594087]
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=119986425]
 process_mode = 3
 sprite_frames = SubResource("SpriteFrames_5w72y")
-animation = &"MovingUp"
+animation = &"IdleUp"
 autoplay = "IdleUp"
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=407594087]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1009752347]
 shape = SubResource("CapsuleShape2D_oqwvh")

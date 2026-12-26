@@ -4,6 +4,7 @@ extends NodeState
 @export var kame: MainKame
 @export var animated_sprite: AnimatedSprite2D
 @onready var marker: Marker2D = kame.get_node("TailMarker")
+@onready var collision: CollisionShape2D = kame.get_node("CollisionShape2D")
 
 var move_direction: Vector2
 
@@ -57,8 +58,10 @@ func handle_kame_direction() -> String:
 
 	if abs(input_direction.x) > abs(input_direction.y):
 		kame.player_data.player_direction = "right" if input_direction.x > 0 else "left"
+		collision.rotation_degrees = 90.0
 	else:
 		kame.player_data.player_direction = "down" if input_direction.y > 0 else "up"
+		collision.rotation_degrees = 0.0
 
 	return kame.player_data.player_direction
 

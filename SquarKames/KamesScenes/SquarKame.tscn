@@ -324,8 +324,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_830d4"]
-radius = 4.0
-height = 12.0
+radius = 9.0
+height = 28.0
 
 [node name="MainTurtle" type="CharacterBody2D" unique_id=1720866036]
 y_sort_enabled = true
@@ -335,7 +335,7 @@ script = ExtResource("1_jgff5")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=277971224]
 process_mode = 3
 sprite_frames = SubResource("SpriteFrames_2otri")
-animation = &"MovingRight"
+animation = &"IdleUp"
 autoplay = "IdleUp"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=121924744]
